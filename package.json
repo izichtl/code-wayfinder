@@ -1,0 +1,92 @@
+{
+  "name": "code-wayfinder",
+  "displayName": "code-wayfinder",
+  "description": "Architectural Navigation & Living Documentation for Software Projects.",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.106.1"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "wayfinder-view-container",
+          "title": "Wayfinder",
+          "icon": "$(compass)"
+        }
+      ]
+    },
+    "views": {
+      "wayfinder-view-container": [
+        {
+          "id": "wayfinder-list",
+          "name": "Projeto Info Points"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "code-wayfinder.jumpTo",
+        "title": "Ir para Waypoint"
+      },
+      {
+        "command": "code-wayfinder.generateDocs",
+        "title": "Wayfinder: Gerar Documentação (As-Built)"
+      }
+    ],
+    "configuration": {
+      "title": "Code Wayfinder",
+      "properties": {
+        "codeWayfinder.backgroundColor": {
+          "type": "string",
+          "default": "#ceaafd",
+          "description": "Cor de fundo da linha do Waypoint (Hex code ou nome de cor).",
+          "format": "color-hex"
+        },
+        "codeWayfinder.borderColor": {
+          "type": "string",
+          "default": "#ceaafd",
+          "description": "Cor da borda do Waypoint.",
+          "format": "color-hex"
+        },
+        "codeWayfinder.rulerColor": {
+          "type": "string",
+          "default": "#D8B4E2",
+          "description": "Cor do marcador na barra de rolagem (Minimapa).",
+          "format": "color-hex"
+        },
+        "codeWayfinder.fontColor": {
+          "type": "string",
+          "default": "#f8f8ff",
+          "description": "Cor do texto do Waypoint.",
+          "format": "color-hex"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "yarn run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "yarn run compile && yarn run lint",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.106.1",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "22.x",
+    "typescript-eslint": "^8.48.1",
+    "eslint": "^9.39.1",
+    "typescript": "^5.9.3",
+    "@vscode/test-cli": "^0.0.12",
+    "@vscode/test-electron": "^2.5.2"
+  }
+}
